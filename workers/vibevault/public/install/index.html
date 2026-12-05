@@ -307,8 +307,10 @@
           <a class="btn secondary" href="#windows">Windows</a>
         </div>
         <div class="note">
-          Preview Mac distribution: this build is ad-hoc signed and is not Apple-notarized yet. macOS may require
-          Control-clicking the installer and choosing Open. The app and vault remain local-first.
+          Current Mac DMG is Developer ID signed when notarized; until notarization is stapled, macOS may show
+          “Apple can’t verify”. Control-click the app, choose Open, then Open again. For Cloud Sync import,
+          both Macs need Vibe Vault 0.2.3 or newer. Homebrew: <code>brew tap finsavvyai/tap && brew reinstall --build-from-source vibevault</code>
+          after the 0.2.3 formula is published, or install from the repo formula / <code>brew install --HEAD vibevault</code>.
         </div>
       </div>
     </div>

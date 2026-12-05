@@ -19,6 +19,9 @@ public enum CloudSyncError: Error, Equatable, CustomStringConvertible {
         case .weakPassphrase:
             return "sync passphrase must be at least 12 characters"
         case .unsupportedVersion(let version):
+            if version >= 3 {
+                return "unsupported sync bundle version: \(version). Update Vibe Vault to 0.2.3 or newer, then retry import"
+            }
             return "unsupported sync bundle version: \(version)"
         case .corruptEnvelope:
             return "corrupt sync bundle"

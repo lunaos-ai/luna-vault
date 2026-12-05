@@ -4,16 +4,22 @@ All notable changes to Vibe Vault are documented here.
 
 ## Unreleased
 
+## [0.2.3] — 2026-12-05
+
 ### Added
 
 - Per-authenticator **Allow AI agents** control, audited MCP code requests and revocation, and PushCI enrollment import through the browser extension. Existing authenticators default to private; agents receive temporary codes only.
+- Clearer Cloud Sync backup preview errors, including an upgrade hint when a Mac is too old for snapshot format v3.
+- Homebrew formula now builds from tagged source for 0.2.3 and documents `--HEAD` for immediate upgrades.
 
 ### Changed
 
 - `vibevault otp code` now requires the authenticator's agent-access permission, including when process detection cannot identify the caller. CLI vault unlock requirements still apply.
+- iCloud Drive availability also treats a signed-in ubiquity identity as available and materializes the Drive root when needed.
 
 ### Fixed
 
+- Encrypted Cloud Sync import now preserves each secret's `valueKind` (JSON stays JSON).
 - Windows loopback MCP uses an explicit Winsock version word and `IPPROTO_TCP.rawValue`. On Windows, ArgumentParser resolves to 1.8+ so SwiftCrossUI's WinUI path can build. CLI and MCP are built as separate SwiftPM products. Recovery prompts use the Windows C runtime instead of Glibc. The AppKit browser host is macOS-only, so Windows tests can build. Legacy v1 sync fixtures that call CommonCrypto stay on Apple platforms. Secret scanning allowlists RFC 6238 TOTP fixtures.
 
 ## [0.2.2] — 2026-10-04
@@ -136,6 +142,7 @@ All notable changes to Vibe Vault are documented here.
 - Read-cache invalidation on delete / rotate / update
 - Legacy Keychain items deleted after successful migrate
 
+[0.2.3]: https://github.com/lunaos-ai/luna-vault/releases/tag/v0.2.3
 [0.2.2]: https://github.com/lunaos-ai/luna-vault/releases/tag/v0.2.2
 [0.2.1]: https://github.com/lunaos-ai/luna-vault/releases/tag/v0.2.1
 [0.2.0]: https://github.com/lunaos-ai/luna-vault/releases/tag/v0.2.0

@@ -25,12 +25,29 @@ public enum CloudSync {
         at rootURL: URL = iCloudDriveRootURL(),
         fileManager: FileManager = .default
     ) -> Bool {
+        if isWritableDirectory(rootURL, fileManager: fileManager) {
+            return true
+        }
+        // Apple Account can be signed in before the Drive folder materializes.
+        guard fileManager.ubiquityIdentityToken != nil else { return false }
+        do {
+            try fileManager.createDirectory(at: rootURL, withIntermediateDirectories: true)
+        } catch {
+            return false
+        }
+        return isWritableDirectory(rootURL, fileManager: fileManager)
+    }
+
+    private static func isWritableDirectory(
+        _ url: URL,
+        fileManager: FileManager
+    ) -> Bool {
         var isDirectory: ObjCBool = false
-        guard fileManager.fileExists(atPath: rootURL.path, isDirectory: &isDirectory),
+        guard fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory),
               isDirectory.boolValue else {
             return false
         }
-        return fileManager.isWritableFile(atPath: rootURL.path)
+        return fileManager.isWritableFile(atPath: url.path)
     }
 
     public static func defaultICloudURL() -> URL {

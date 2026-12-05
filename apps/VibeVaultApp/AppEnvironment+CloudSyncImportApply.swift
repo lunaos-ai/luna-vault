@@ -36,7 +36,8 @@ extension AppEnvironment {
                     totpAuthURL: item.totpAuthURL,
                     createdAt: item.createdAt,
                     updatedAt: item.updatedAt,
-                    revisionAction: .synced
+                    revisionAction: .synced,
+                    valueKind: item.valueKind
                 )
                 updated += 1
             } else {
@@ -51,7 +52,8 @@ extension AppEnvironment {
                     totpAuthURL: item.totpAuthURL,
                     createdAt: item.createdAt,
                     updatedAt: item.updatedAt,
-                    revisionAction: .synced
+                    revisionAction: .synced,
+                    valueKind: item.valueKind
                 )
                 imported += 1
             }

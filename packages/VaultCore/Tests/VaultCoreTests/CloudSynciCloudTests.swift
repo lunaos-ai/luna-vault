@@ -27,4 +27,24 @@ final class CloudSynciCloudTests: XCTestCase {
 
         XCTAssertFalse(CloudSync.isICloudDriveAvailable(at: root))
     }
+
+    func test_icloud_availability_matches_live_ubiquity_token() {
+        let available = CloudSync.isICloudDriveAvailable()
+        if FileManager.default.ubiquityIdentityToken == nil {
+            // Without an Apple Account iCloud identity, only an existing writable
+            // CloudDocs root can count as available.
+            let root = CloudSync.iCloudDriveRootURL()
+            var isDirectory: ObjCBool = false
+            let exists = FileManager.default.fileExists(
+                atPath: root.path,
+                isDirectory: &isDirectory
+            )
+            let expected = exists
+                && isDirectory.boolValue
+                && FileManager.default.isWritableFile(atPath: root.path)
+            XCTAssertEqual(available, expected)
+        } else {
+            XCTAssertTrue(available)
+        }
+    }
 }

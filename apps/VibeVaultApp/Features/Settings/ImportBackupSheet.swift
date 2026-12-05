@@ -165,7 +165,7 @@ struct ImportBackupSheet: View {
             env.showToast("Backup preview ready", feedback: .tick)
         } catch {
             preview = nil
-            previewError = "Could not unlock this backup. Check the file and passphrase."
+            previewError = "\(error)"
             env.lastError = "\(error)"
             env.showToast("Backup preview failed", feedback: .caution)
         }

@@ -197,6 +197,13 @@ Install Vibe Vault on the new Mac, make the encrypted bundle available through i
 
 Periodically run `vibevault recovery status`, export a fresh bundle, preview it with `vibevault sync preview`, and verify that the expected secret count and source timestamp are present. A preview validates decryption and bundle integrity without changing the local vault. Keep the printable recovery key in a password manager or offline recovery kit, not only in the same Mac's Keychain.
 
+## Version Compatibility
+
+- Sync envelope format v2 with snapshot payload v3 is the current export format (0.2.3+).
+- Snapshot v3 adds standalone authenticator accounts and authenticator revisions.
+- Vibe Vault 0.1.x accepts snapshot versions up to 2 only, so importing a 0.2.2+ `.vvsync` on 0.1.x fails with `unsupported sync bundle version: 3`.
+- Keep every Mac on 0.2.3 or newer before moving vaults with Cloud Sync or manual backup import.
+
 ## Current Limits
 
 - Scheduled app backups do not run after the Vibe Vault process exits.

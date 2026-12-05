@@ -78,7 +78,8 @@ enum SyncImporter {
             lastRotatedAt: item.lastRotatedAt,
             mcpAllowed: item.mcpAllowed, totpAuthURL: item.totpAuthURL,
             createdAt: item.createdAt, updatedAt: item.updatedAt,
-            revisionAction: .synced
+            revisionAction: .synced,
+            valueKind: item.valueKind
         )
     }
 
@@ -89,7 +90,8 @@ enum SyncImporter {
             lastRotatedAt: item.lastRotatedAt,
             mcpAllowed: item.mcpAllowed, totpAuthURL: item.totpAuthURL,
             createdAt: item.createdAt, updatedAt: item.updatedAt,
-            revisionAction: .synced
+            revisionAction: .synced,
+            valueKind: item.valueKind
         )
     }
 }

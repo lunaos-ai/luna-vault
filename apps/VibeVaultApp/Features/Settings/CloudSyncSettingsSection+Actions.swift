@@ -54,7 +54,7 @@ extension CloudSyncSettingsSection {
             selectedUnlockMethod = nil
             preview = nil
             env.lastError = "\(error)"
-            env.showToast("Backup preview failed", feedback: .caution)
+            env.showToast("\(error)", feedback: .caution)
         }
     }
 

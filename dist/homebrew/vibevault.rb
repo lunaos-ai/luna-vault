@@ -6,43 +6,40 @@
 #   brew tap finsavvyai/tap
 #   brew install vibevault
 #
-# Or from this repo during GTM:
-#   brew install --formula ./dist/homebrew/vibevault.rb
+# Cloud Sync import for current backups needs 0.2.3+. Until that tag is
+# published to the tap, install from HEAD:
+#   brew uninstall vibevault
+#   brew install --HEAD vibevault
 
 class Vibevault < Formula
   desc "Local-first macOS secrets for AI coding — Keychain, MCP audit, provider sync"
   homepage "https://vibevault.lunaos.ai/"
-  version "0.1.3"
+  url "https://github.com/lunaos-ai/luna-vault/archive/refs/tags/v0.2.2.tar.gz"
+  sha256 "3def3b590028976c7c276976fb5d3325d116f044d3cfcc4db1aa3e53bab89244"
+  version "0.2.2"
   license "MIT"
-
-  if Hardware::CPU.arm?
-    url "https://github.com/lunaos-ai/luna-vault/releases/download/v0.1.3/vibevault_0.1.3_darwin_arm64.tar.gz"
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-  end
-
   head "https://github.com/lunaos-ai/luna-vault.git", branch: "main"
 
+  depends_on xcode: ["15.0", :build]
   depends_on macos: :sonoma
 
   def install
-    if build.head?
-      system "swift", "build", "-c", "release", "--product", "vibevault"
-      system "swift", "build", "-c", "release", "--product", "vibevault-mcp"
-      system "swift", "build", "-c", "release", "--product", "vibevault-browser-host"
-      bin.install ".build/release/vibevault"
-      bin.install ".build/release/vibevault-mcp"
-      bin.install ".build/release/vibevault-browser-host"
-    else
-      odie "Stable binary is currently available for Apple Silicon Macs only. Use --HEAD to build from source." unless Hardware::CPU.arm?
-      bin.install "vibevault"
-      bin.install "vibevault-mcp"
-      bin.install "vibevault-browser-host"
-    end
+    system "swift", "build", "-c", "release", "--product", "vibevault"
+    system "swift", "build", "-c", "release", "--product", "vibevault-mcp"
+    system "swift", "build", "-c", "release", "--product", "vibevault-browser-host"
+    bin.install ".build/release/vibevault"
+    bin.install ".build/release/vibevault-mcp"
+    bin.install ".build/release/vibevault-browser-host"
   end
 
   def caveats
     <<~EOS
-      Install the menu-bar app (notarized DMG):
+      For Cloud Sync import of current backups, use 0.2.3+:
+        brew uninstall vibevault
+        brew install --HEAD vibevault
+        vibevault --version
+
+      Install or update the menu-bar app:
         open https://vibevault.lunaos.ai/download
 
       Wire Cursor / VS Code MCP:
@@ -54,6 +51,6 @@ class Vibevault < Formula
   end
 
   test do
-    assert_match "0.1.3", shell_output("#{bin}/vibevault --version")
+    assert_match version.to_s, shell_output("#{bin}/vibevault --version")
   end
 end
