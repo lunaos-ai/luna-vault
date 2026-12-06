@@ -3,6 +3,16 @@
   "compatibility_date": "2026-12-06",
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "directory": "./web" },
-  "observability": { "enabled": false }
+  "assets": {
+    "directory": "./web"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "pattern": "vibevault-mobile.lunaos.ai",
+      "custom_domain": true
+    }
+  ]
 }

@@ -4,7 +4,7 @@ An installable offline web app for iPhone and Android. Open an encrypted desktop
 
 ## Use on a phone
 
-1. Open [VibeVault Mobile](https://vibevault-mobile.broad-dew-49ad.workers.dev/). On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
+1. Open [VibeVault Mobile](https://vibevault-mobile.lunaos.ai/). On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
 2. Open the installed app from its icon. Browser and installed-app storage can differ, so import the backup in the installed app.
 3. In desktop VibeVault, export an encrypted `.vvsync` backup. Transfer that encrypted file to the phone using your chosen file-transfer service.
 4. Choose **Open a desktop backup**, select the file, and privately enter its backup passphrase or `VV-RK1` VibeVault recovery key.
@@ -44,6 +44,8 @@ Deploy the `web/` directory on its own HTTPS origin. The included `wrangler.json
 ```sh
 wrangler deploy --config wrangler.jsonc
 ```
+
+The canonical phone installation address is `https://vibevault-mobile.lunaos.ai/`. If you already saved a vault at the older workers.dev address, export its encrypted backup there and import it at the new address; browser storage is not transferred automatically.
 
 Keep the origin stable after installation: IndexedDB storage and service workers are origin-bound. Review and publish all app updates carefully, because code served by this origin can access an unlocked vault. Security headers are in `web/_headers`; the document additionally forbids connection requests via its CSP. The service worker caches only a fixed list of application files. Updates wait for existing app windows to close.
 
