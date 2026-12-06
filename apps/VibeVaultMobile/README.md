@@ -4,7 +4,7 @@ An installable offline web app for iPhone and Android. Open an encrypted desktop
 
 ## Use on a phone
 
-1. Open the deployed HTTPS site. On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
+1. Open [VibeVault Mobile](https://vibevault-mobile.broad-dew-49ad.workers.dev/). On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
 2. Open the installed app from its icon. Browser and installed-app storage can differ, so import the backup in the installed app.
 3. In desktop VibeVault, export an encrypted `.vvsync` backup. Transfer that encrypted file to the phone using your chosen file-transfer service.
 4. Choose **Open a desktop backup**, select the file, and privately enter its backup passphrase or `VV-RK1` VibeVault recovery key.

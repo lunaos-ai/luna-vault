@@ -27,6 +27,8 @@
 - [x] Synthetic native backup imported in browser at 360px; Unicode metadata rendered, no console errors; lock returned to the correct passphrase label.
 - [x] Final module syntax/cache-revision check and three focused offline asset/manifest/header tests passed locally (lightweight, 45 ms); unchanged crypto/session suite had already passed remotely. Total: 18 relevant tests passed.
 - [x] Swift file-size lint passed: 402 files, none above the repository limit. Final staged diff whitespace check and tracked-secret scan passed.
-- [ ] Published HTTPS app and response-header verification.
+- [x] Published [HTTPS app](https://vibevault-mobile.broad-dew-49ad.workers.dev/) as a separate assets-only Worker. Deployment version `dbcd7057-500a-4371-97b2-027168e35265`, source application commit `1147277`.
+- [x] All 12 deployed web assets match local SHA-256 hashes. Root returns 200, `/index.html` redirects to `/`, service worker has JavaScript MIME and `Cache-Control: no-store`, and CSP/framing/nosniff headers are present. Internal `_headers`, test fixture, and package metadata URLs return 404.
+- [x] Live HTTPS first launch reaches **Ready offline**; iPhone/Android installation help opens and closes correctly; no browser console warnings/errors. Private vault data was not imported into the deployed app during verification.
 - [ ] User's actual iPhone and Android installation and airplane-mode validation.
 - [ ] User-private Mac backup-password and FileVault-key verification/custody. Administrator membership, Secure Token, and FileVault volume ownership were verified separately on both Macs; no new accounts or keys were created.
