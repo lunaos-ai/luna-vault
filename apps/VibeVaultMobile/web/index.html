@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Your encrypted VibeVault, available offline on your phone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>VibeVault</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="VibeVault home"><img src="./icon.svg" alt="" width="36" height="36"><span>VibeVault</span></a>
+      <button id="lock-button" class="quiet" hidden>Lock vault</button>
+    </header>
+    <main id="main">
+      <p id="message" role="status" aria-live="polite" hidden></p>
+      <section id="welcome-view" class="view" hidden>
+        <div class="vault-emblem" aria-hidden="true"><img src="./icon.svg" alt="" width="88" height="88"></div>
+        <h1>Your vault,<br>on this phone.</h1>
+        <p class="lead">Keep your passwords and recovery keys within reach, even when your Mac is unavailable.</p>
+        <div class="stack actions"><button class="primary" data-action="import">Open a desktop backup</button><button class="secondary" id="new-vault-button">Create a mobile vault</button></div>
+        <p class="caption">Encrypted on this device. No VibeVault account needed.</p>
+        <button class="text-button" data-action="install">Add to your home screen</button>
+      </section>
+      <section id="unlock-view" class="view" hidden>
+        <div class="vault-emblem small" aria-hidden="true"><img src="./icon.svg" alt="" width="64" height="64"></div>
+        <h1>Welcome back.</h1><p class="lead">Unlock the encrypted copy saved on this device.</p>
+        <form id="unlock-form" class="stack">
+          <label>Unlock with<select id="unlock-method"><option value="passphrase">Backup passphrase</option><option value="recovery">VibeVault recovery key</option></select></label>
+          <label id="unlock-label">Backup passphrase<input id="unlock-credential" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none"></label>
+          <button class="primary" type="submit">Unlock vault</button>
+        </form>
+        <p class="caption">Use the passphrase chosen for your VibeVault backup. This is separate from your Mac login password.</p>
+        <button class="text-button" data-action="import">Open another backup</button>
+        <button class="text-button" data-action="install">Add to your home screen</button>
+      </section>
+      <section id="import-view" class="view" hidden>
+        <button class="back" data-action="home">‹ Back</button><h1>Open your backup.</h1>
+        <p class="lead">In VibeVault on your Mac, export an encrypted backup. Transfer the <strong>.vvsync</strong> file to your phone, then choose it here.</p>
+        <form id="import-form" class="stack">
+          <label class="file-label">Encrypted backup<input id="backup-file" type="file" accept=".vvsync,application/json" required></label>
+          <label>Unlock with<select id="import-method"><option value="passphrase">Backup passphrase</option><option value="recovery">VibeVault recovery key</option></select></label>
+          <label>Backup passphrase or VibeVault recovery key<input id="import-credential" type="password" autocomplete="off" required spellcheck="false" autocapitalize="none"></label>
+          <label id="replace-warning" class="check-row" hidden><input id="replace-confirm" type="checkbox"><span>I saved any changes from this phone. Replace this phone’s vault with the selected backup.</span></label>
+          <button class="primary" type="submit">Open and save on this phone</button>
+        </form>
+        <p class="caption">The file is opened on your device. Importing does not change the vault on your Mac.</p>
+      </section>
+      <section id="create-view" class="view" hidden>
+        <button class="back" data-action="home">‹ Back</button><h1>A vault of your own.</h1>
+        <p class="lead">Choose a long, memorable passphrase. You’ll use it to unlock this vault and its backups.</p>
+        <form id="create-form" class="stack">
+          <label>Backup passphrase<input id="new-passphrase" type="password" autocomplete="new-password" minlength="16" required></label>
+          <label>Repeat passphrase<input id="repeat-passphrase" type="password" autocomplete="new-password" minlength="16" required></label>
+          <p class="caption">At least 16 characters. Several unrelated words work well. Keep a written copy somewhere secure.</p>
+          <button class="primary" type="submit">Continue to recovery key</button>
+        </form>
+      </section>
+      <section id="recovery-view" class="view" hidden>
+        <h1>Keep a way back in.</h1><p class="lead">This VibeVault recovery key opens your encrypted backups if you forget the passphrase. Store it separately from your phone and backups.</p>
+        <pre id="new-recovery-key" class="recovery-key"></pre>
+        <button id="copy-recovery-key" class="secondary">Copy recovery key</button>
+        <form id="finish-create-form" class="stack">
+          <label class="check-row"><input id="saved-recovery-confirm" type="checkbox" required><span>I saved my passphrase and recovery key somewhere I can reach without this phone.</span></label>
+          <button class="primary" type="submit">Create encrypted vault</button>
+        </form>
+        <p class="caption">This key belongs to VibeVault. Your Mac’s FileVault recovery key is a separate item you can add next.</p>
+      </section>
+      <section id="vault-view" class="view" hidden>
+        <div class="heading-row"><h1>My vault</h1><span id="item-count" class="count"></span></div>
+        <label class="search-label"><span class="sr-only">Search vault items</span><input id="search" type="search" placeholder="Search your items" autocomplete="off" spellcheck="false"></label>
+        <ul id="items" class="items"></ul>
+        <div id="empty-state" class="empty" hidden><h2>Keep your first key here.</h2><p>Add a backup admin password or a Mac FileVault recovery key.</p><button class="primary" data-action="add">Add an item</button></div>
+        <p id="no-results" class="caption" hidden>No items match your search.</p>
+      </section>
+      <section id="detail-view" class="view" hidden>
+        <button class="back" data-action="vault">‹ All items</button><h1 id="detail-name" class="item-title"></h1>
+        <div class="value-panel"><span class="field-label">Saved value</span><pre id="detail-value" class="secret-value">••••••••••••••••</pre><div class="row"><button id="reveal-button" class="secondary">Reveal</button><button id="copy-value-button" class="primary">Copy value</button></div></div>
+        <section id="notes-section"><h2>Notes</h2><p id="detail-notes" class="notes"></p></section>
+        <p id="detail-updated" class="caption"></p><button id="edit-button" class="text-button">Edit item</button>
+      </section>
+      <section id="edit-view" class="view" hidden>
+        <button class="back" data-action="vault">‹ Cancel</button><h1 id="edit-heading">Add an item</h1>
+        <form id="edit-form" class="stack">
+          <label>Name<input id="item-name" maxlength="200" placeholder="MacBook — FileVault recovery key" required autocomplete="off"></label>
+          <label>Password or recovery key<textarea id="item-value" rows="3" required spellcheck="false" autocapitalize="none" autocomplete="off"></textarea></label>
+          <label>Notes <span class="optional">optional</span><textarea id="item-notes" rows="3" placeholder="Which Mac, account name, and where this key is used." maxlength="100000"></textarea></label>
+          <button type="submit" class="primary">Save encrypted item</button>
+        </form>
+      </section>
+      <section id="backup-view" class="view" hidden>
+        <h1>Keep a second copy.</h1><p class="lead">Your phone holds an encrypted copy. Export a backup after making changes so you can restore it elsewhere.</p>
+        <div class="stack actions"><button id="export-button" class="primary">Download encrypted backup</button><button data-action="import" class="secondary">Import another backup</button></div>
+        <div class="explanation"><h2>Works when your Mac doesn’t.</h2><p>Once installed and imported, this app opens your saved vault offline. Keep its backup passphrase or VibeVault recovery key outside the devices you’re protecting.</p><p>Changes stay on this phone until you export and import the backup on another device. Automatic sync is not enabled.</p><p>Authenticator data and history from desktop backups are preserved. This release displays and edits saved passwords and keys.</p></div>
+        <button class="text-button" data-action="install">Install on iPhone or Android</button>
+      </section>
+    </main>
+    <footer><span id="offline-status">Preparing offline access…</span><span>VibeVault Mobile</span></footer>
+    <nav id="navigation" aria-label="Vault navigation" hidden><button data-action="vault" aria-label="Show vault">Vault</button><button data-action="backup">Backup</button><button data-action="add" class="add-button">＋ Add item</button></nav>
+  </div>
+  <dialog id="install-dialog"><button class="dialog-close quiet" id="close-install">Close</button><h2>Take your vault with you.</h2><h3>iPhone</h3><p>Open this site in Safari. Tap Share, then Add to Home Screen. Open VibeVault from its new icon and import your backup there.</p><h3>Android</h3><p>Open this site in Chrome. Open the browser menu and choose Install app or Add to Home screen.</p><p class="caption">Keep an encrypted backup outside the app. Clearing browser data, removing the app, or storage cleanup can remove the phone’s copy.</p></dialog>
+  <noscript>VibeVault needs JavaScript and a browser with Web Crypto support to open encrypted backups.</noscript>
+</body>
+</html>

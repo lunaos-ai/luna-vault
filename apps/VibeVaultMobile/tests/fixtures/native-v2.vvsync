@@ -1,0 +1,22 @@
+{
+  "cipher" : "aes-256-gcm",
+  "ciphertext" : "SFux5kL91YHNUWtURiaB89xdjq1OuGSGkKwQfIZOmBfETe9ipdeJzNDWsYGTM7ZdgqS50HxIjUkFnL56scjsj8yiYIHkQfE6ac5gxSXcVIXefOr9V36QaeNgEsv+jsdl1vjFoN4D7m8OYkNMl8rzo2/Wf8fLUqHe37PwZa2iJwMYgNVB1Q6i+BHjFimGwP4wH+hXF1irZpmp0w9VyeWWD1TxCr2IMXi9ED3n132ccGkiSKBE92hLW/G2W5sGQ38B01JV9QEe3FT2qVa8mNDX7zbf65DM6hyQT93sF0HG+05YT0ak1o9c0ieA80FbZiIlSdA/0ofmtlHTWQGz2bhRsJjIPgZuhY34FR3uCIt9rbnwZpKl4BKFsvXfFfsP77Eg+nVOW/jbcwJau1UwfuFiqmCLPNfxcWs6xgI1JZ653+saVH3FNI1KsMKlWAosJJyM5r7NxmuNccJoejam3smkL5dl8x2oxvoZzaBz0HtLCnDehsVredaiZqDn94fUQD6jJMk8DNqidlUP/4nGliLb8+RnbUUVtiO/rGQFsHVjrxfrP6wxRMm3KKJ9lleZfRbm1kdJpPCJ/ipyEMAvHJ6oF7ckA4KZ4Jqk4AV5MUMeLfjhVcLfoY6Fmu419zo38gJfA3XGbtF5WGNwQLBkFeio+varFa3qbABs9QaJj1h79McIeRkpYsNos2Gsz2wapLQa5CNdH+IGyZBjETczijuxb6fWZTJYUm1eUAAeYZAJJMnYC7r1C1Cf0oRxdlyQ26tRSRVIbRTxCJF2De17HYStm8/CanLKik7bH2jR6gpfPydsRf32p+m4P1CsS3Soa6wxH9U7+iRZRes67NyY0drBRqOz7Mj3EmeQ4JZiACdDYxCNRIaUMj/I7CAwse3A2uCcIqQeDITzk2h93PkC5QqowdRe7U7nlUhAL7f/rffTEMC0Fe3R9Bl1zYwHgsK6TgHW4dkGqZ1YigZsevNFXC4MoQ+f5+4XUZ1Heq1b43/mxlHpyjPWtYaxLXqxLWWoQea0XfStEtS9jx2ReqpHw9+AeADzL3LzuvS5J1YJO1mvoyLVFqH+X90dQybHrVFXm5fgK8wnPS8AM0wI+eyA1lY27ekzYStlzpYN04+ktHEOuSdbSDOnDz+V1RpBpcbHp7EoJHfGCNfMFMVe4NSgqLtPf8sCnCkg9EZLEFbRwYudJM8eQvUmPR+BEPhjNneokmvM+skEwcTaQ6j9IeTTad3+014bGSMwp49TffTndOWtbgDOWuglHk0hflmKZAf5rdzSCrQ1yF86h3y1T1KdFahOd0lm",
+  "createdAt" : "2026-12-06T18:50:48Z",
+  "kdf" : "pbkdf2-sha256+hkdf-sha256",
+  "kdfIterations" : 600000,
+  "nonce" : "aJe7VT5jo1INl4K6",
+  "passphraseNonce" : "8u9NjH1M3NmIQ8kd",
+  "passphraseTag" : "WN6yBhUy4cYpYbjLbU6Q6Q==",
+  "passphraseWrappedKey" : "dQPeNXNVj2DykJi6TXXRNuoThx76WcLXZtH8KC7ZW74=",
+  "recoveryKdf" : "hkdf-sha256",
+  "recoveryKeyID" : "202CAEC6E250CA89A549A5DB1B845FA5333DCC4C3A118B71D75CFAB616B3B8D7",
+  "recoveryNonce" : "YlypMpEamx5HG0Ph",
+  "recoveryProtectedAt" : "2026-12-06T18:50:48Z",
+  "recoverySalt" : "wYK1tRSelN6nTDZwu4E38s9uRDrY1jtbEasp5s9t6SA=",
+  "recoveryTag" : "r5jDfSl970iAesPNHgrt2A==",
+  "recoveryWrappedKey" : "rVVOvKHQ1lRIPCSlytewKtEjkY9pU2TDHQSTTdejnxE=",
+  "salt" : "I7sdM+FogQkxgziCliiETeJcaGuEKz/Z3oc6JHr9br4=",
+  "sourceHost" : "Synthetic native fixture",
+  "tag" : "bzfJKM/YYezzQ5orfdfxgw==",
+  "version" : 2
+}

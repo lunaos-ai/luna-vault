@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { VaultSession } from '../web/session.mjs';
+const input = process.argv[2];
+const output = process.argv[3];
+if (!input || !output) throw new Error('Usage: mobile-interop-export.mjs SYNTHETIC_INPUT OUTPUT');
+let text = await readFile(input, 'utf8');
+const storage = { load: async () => text, save: async value => { text = value; } };
+const session = new VaultSession(storage);
+await session.open(text, 'fixture only — long passphrase');
+await session.saveSecret({ name: 'Fixture recovery item', value: 'updated-by-mobile-fixture', notes: 'Synthetic mobile edit' }, 'Fixture recovery item');
+await writeFile(output, text);
+session.lock();
+console.log('Synthetic mobile export written for native verification.');
