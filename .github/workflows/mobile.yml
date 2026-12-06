@@ -1,0 +1,26 @@
+name: Mobile vault
+on:
+  pull_request:
+    paths:
+      - 'apps/VibeVaultMobile/**'
+      - '.github/workflows/mobile.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/VibeVaultMobile/**'
+      - '.github/workflows/mobile.yml'
+jobs:
+  encrypted-vault-and-offline-shell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check mobile modules and offline revision
+        working-directory: apps/VibeVaultMobile
+        run: npm run check
+      - name: Test encryption, session isolation, native fixture, and offline assets
+        working-directory: apps/VibeVaultMobile
+        run: npm test

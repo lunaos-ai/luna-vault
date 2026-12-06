@@ -1,0 +1,12 @@
+{
+  "name": "vibevault-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node --check web/app.mjs && node --check web/vault-crypto.mjs && node --check web/session.mjs && node --check web/storage.mjs && node --check web/sw.js && node scripts/stamp.mjs --check"
+  },
+  "engines": { "node": ">=22" }
+}
