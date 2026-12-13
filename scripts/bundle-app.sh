@@ -21,8 +21,7 @@ swift build $SWIFT_BUILD_FLAGS --product vibevault-mcp
 swift build $SWIFT_BUILD_FLAGS --product vibevault
 swift build $SWIFT_BUILD_FLAGS --product vibevault-browser-host
 
-ARCH=$(uname -m)
-BIN_DIR=".build/${ARCH}-apple-macosx/${CONFIG}"
+BIN_DIR="$(swift build $SWIFT_BUILD_FLAGS --show-bin-path | tail -n 1)"
 APP_BIN="$BIN_DIR/VibeVaultApp"
 MCP_BIN="$BIN_DIR/vibevault-mcp"
 CLI_BIN="$BIN_DIR/vibevault"

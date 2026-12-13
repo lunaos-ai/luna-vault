@@ -6,8 +6,7 @@ cd "$(dirname "$0")/.."
 swift build -c release
 
 # Prefer a stable local identity (same as bundle-app debug) so Keychain ACLs stick.
-ARCH=$(uname -m)
-BIN_DIR=".build/${ARCH}-apple-macosx/release"
+BIN_DIR="$(swift build -c release --show-bin-path | tail -n 1)"
 IDENTITY="${CODESIGN_IDENTITY:-$(bash scripts/ensure-debug-codesign.sh)}"
 codesign --force --sign "$IDENTITY" --entitlements cli/vibevault/vibevault.entitlements "$BIN_DIR/vibevault"
 codesign --force --sign "$IDENTITY" --entitlements cli/vibevault-mcp/vibevault-mcp.entitlements "$BIN_DIR/vibevault-mcp"
